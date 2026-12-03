@@ -43,6 +43,15 @@
           figmaFile = "6LWuvlJoqYK4S8sdAZOIJ0";
           # reads sites_panel and posts leads to the conductor; devops wires both addresses
           connected = true;
+          # every key of its k8s Secret the server reads (deploy/config.nix); devops sets LEAD_WEBHOOK_URL, which refuses to start without the other two
+          secretEnv = {
+            LEAD_WEBHOOK_KEY_ID = "required";
+            LEAD_WEBHOOK_SECRET = "required";
+            SMTP_URL = "optional";
+            SMS_TOKEN = "optional";
+            LEAD_NOTIFY_TO = "optional";
+            LEAD_NOTIFY_FROM = "optional";
+          };
           buildFiles = [
             "package.json"
             "package-lock.json"
@@ -146,7 +155,7 @@
             warnings.augment = [ landing.particles.npm-audit { name = "code-duplication"; args.excludePatterns = [ "src/entities/content/model/{fr,en}.ts" ]; } ];
             other.augment = [ "loc-badge" ];
           };
-          containerRelease = { registry = "ghcr.io/ev-service-arb"; };
+          containerRelease = { };
           figma = { on = "gha"; };
           # e2e compares every PR's render to these by its tolerance; this holds a refresh to CI's render
           visualBaselines = { dir = "tests/e2e/__screenshots__"; render = "accept-test"; paths = [ "tests/e2e/__screenshots__/**" ]; };
