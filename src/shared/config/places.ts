@@ -15,7 +15,7 @@ export const PLACES: readonly Place<Locale>[] = [
     gbpName: "Débouchage Rapide Clermont-Ferrand",
     name: { fr: "Clermont-Ferrand", en: "Clermont-Ferrand" },
     presence: { kind: "service-area" },
-    serviceArea: [{ kind: "localities", names: ["Clermont-Ferrand"] }],
+    serviceArea: [{ kind: "localities", communes: [{ name: "Clermont-Ferrand", postalCodes: ["63000", "63100"] }] }],
     channels: { phone: null, whatsapp: null },
     hours: null,
     rating: null,
